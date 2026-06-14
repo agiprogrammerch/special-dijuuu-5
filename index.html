@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, shrink-to-fit=yes, viewport-fit=cover">
+  <title>2 Months With My Dijuuu ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: #0b0015;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: radial-gradient(ellipse at center, #2d0018 0%, #0b0015 100%);
+      color: #ffeaea;
+      overflow-x: hidden;
+      line-height: 1.7;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Emoji font fix – keep multi‑glyph emoji together */
+    .emoji-icon {
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Android Emoji', sans-serif;
+      white-space: nowrap;          /* 👈 prevents line break between the two fingers */
+      display: inline-block;        /* 👈 keeps the whole sequence as a block */
+    }
+
+    /* Floating hearts background */
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .heart-float {
+      position: absolute;
+      bottom: -60px;
+      font-size: 2rem;
+      animation: floatUp linear infinite;
+      opacity: 0.5;
+    }
+    .heart-float:nth-child(1) { left: 5%; animation-duration: 8s; font-size: 1.4rem; }
+    .heart-float:nth-child(2) { left: 15%; animation-duration: 10s; font-size: 1.7rem; animation-delay: 2s; }
+    .heart-float:nth-child(3) { left: 25%; animation-duration: 7s; font-size: 1.2rem; animation-delay: 4s; }
+    .heart-float:nth-child(4) { left: 35%; animation-duration: 11s; font-size: 2rem; animation-delay: 1s; }
+    .heart-float:nth-child(5) { left: 45%; animation-duration: 9s; font-size: 1.5rem; animation-delay: 3s; }
+    .heart-float:nth-child(6) { left: 55%; animation-duration: 8.5s; font-size: 1.3rem; animation-delay: 5s; }
+    .heart-float:nth-child(7) { left: 65%; animation-duration: 10.5s; font-size: 1.8rem; animation-delay: 0.5s; }
+    .heart-float:nth-child(8) { left: 75%; animation-duration: 7.5s; font-size: 1.4rem; animation-delay: 2.5s; }
+    .heart-float:nth-child(9) { left: 85%; animation-duration: 9.5s; font-size: 1.6rem; animation-delay: 1.5s; }
+    .heart-float:nth-child(10) { left: 95%; animation-duration: 12s; font-size: 2.1rem; animation-delay: 3.5s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      50% { opacity: 0.2; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Starfield */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--dur) infinite alternate;
+      animation-delay: var(--delay);
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 0.9; transform: scale(1.4); }
+    }
+
+    /* Main scroll container */
+    .scroll-container {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+    }
+
+    /* Glassmorphism sections */
+    section {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2.5rem 1.8rem;
+      border-radius: 3rem;
+      background: rgba(255, 240, 245, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(255, 100, 140, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2 {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      font-size: clamp(2.8rem, 10vw, 5rem);
+      background: linear-gradient(135deg, #ff6b8a, #ffb3c6, #ff6b8a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 15px rgba(255, 90, 130, 0.7));
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: #fdd5e6;
+      text-shadow: 0 0 20px rgba(255, 100, 150, 0.5);
+      margin-bottom: 1.8rem;
+    }
+
+    .romantic-text {
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      font-style: italic;
+      margin: 1.2rem 0;
+      color: #fce4ec;
+      letter-spacing: 0.03em;
+      font-weight: 400;
+      text-shadow: 0 0 8px rgba(0,0,0,0.6);
+    }
+    .quote {
+      border-left: 3px solid #ff7b9c;
+      padding-left: 1.2rem;
+      margin: 2rem 0;
+      text-align: left;
+      font-size: 1.3rem;
+      background: linear-gradient(90deg, rgba(255,123,156,0.2), transparent);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+    }
+    .highlight {
+      color: #ffb3c6;
+      font-weight: 600;
+    }
+    .emoji-large {
+      font-size: 3rem;
+      margin: 1rem 0;
+      filter: drop-shadow(0 0 12px rgba(255, 100, 150, 0.6));
+    }
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      margin-top: 2rem;
+      color: #ffb3c6;
+      text-shadow: 0 0 20px rgba(255, 100, 140, 0.7);
+    }
+
+    .button-link {
+      display: inline-block;
+      margin-top: 2rem;
+      background: rgba(255,255,255,0.05);
+      padding: 0.9rem 2.4rem;
+      border-radius: 5rem;
+      text-decoration: none;
+      color: #ffb3c6;
+      border: 1.5px solid rgba(255,150,180,0.6);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      letter-spacing: 0.05em;
+    }
+    .button-link:hover {
+      background: #ff5c8a;
+      color: #0b0015;
+      box-shadow: 0 0 30px #ff5c8a;
+    }
+
+    .decor-line {
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff8fa3, transparent);
+      margin: 2.5rem auto;
+    }
+
+    /* Typewriter hero */
+    .typewriter-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .typewriter {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.2rem, 8vw, 3.5rem);
+      color: #fcd5e6;
+      display: inline-block;
+      border-right: 3px solid #ff5c8a;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: typing 3s steps(13) forwards, blink-caret 0.8s infinite;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 13ch; }
+    }
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: #ff5c8a; }
+    }
+
+    /* Hidden surprise */
+    .hidden-message {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+      margin-top: 1.5rem;
+    }
+    .hidden-message.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pulse-heart {
+      cursor: pointer;
+      display: inline-block;
+      font-size: 3rem;
+      animation: pulse 1.5s infinite;
+      margin: 1.2rem 0;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    /* Particle burst */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.5rem;
+      animation: particleFly 0.8s ease-out forwards;
+      z-index: 50;
+    }
+    @keyframes particleFly {
+      0% { opacity: 1; transform: translate(0,0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+    }
+
+    @media (max-width: 500px) {
+      .scroll-container { gap: 3rem; padding: 1rem; }
+      section { padding: 2rem 1rem; min-height: 50vh; }
+    }
+
+    /* Favorite details cards */
+    .details-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+    .detail-card {
+      background: rgba(255,220,230,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 1.5rem;
+      padding: 1rem;
+      width: 120px;
+      text-align: center;
+    }
+    .detail-card .icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .detail-card .label {
+      font-size: 0.8rem;
+      color: #ffeaea;
+      line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts -->
+  <div class="hearts-bg">
+    <div class="heart-float">❤️</div>
+    <div class="heart-float">❤️</div>
+    <div class="heart-float">❤️</div>
+    <div class="heart-float">❤️</div>
+    <div class="heart-float">❤️</div>
+    <div class="heart-float">❤️</div>
+    <div class="heart-float">❤️</div>
+    <div class="heart-float">❤️</div>
+    <div class="heart-float">❤️</div>
+    <div class="heart-float">❤️</div>
+  </div>
+  <!-- Stars -->
+  <div class="stars" id="starsContainer"></div>
+
+  <div class="scroll-container">
+    
+    <!-- Hero: Anniversary Title -->
+    <section class="hero-section visible">
+      <div class="typewriter-container">
+        <h1 class="typewriter">2 Months, Dijuuu</h1>
+      </div>
+      <div class="emoji-large">📅❤️</div>
+      <p class="romantic-text">8 weeks since that very first “heartttt”.<br>Every shy emoji, every stretched‑out word,<br>every dream we spun across the oceans<br>has led to this moment.</p>
+      <div class="decor-line"></div>
+      <p class="small-note" style="font-style: italic;">Swipe gently, my answered prayer.</p>
+    </section>
+
+    <!-- The Day We Met -->
+    <section>
+      <h2>The Day My World Paused</h2>
+      <p class="romantic-text">A profile with no bio, just a picture and a post.<br>But your eyes held a quiet universe.<br>And when you typed <span class="highlight">“İ loveeee youuuu”</span><br>with all those extra letters,<br>my soul finally recognized its home.</p>
+      <div class="quote">“We didn’t tell each other our feelings then,<br>and now you know how much I love you.”</div>
+      <div class="emoji-large">📱❤️</div>
+    </section>
+
+    <!-- Little Things I Love -->
+    <section>
+      <h2>My Favorite Little Details</h2>
+      <div class="details-grid">
+        <div class="detail-card">
+          <span class="icon emoji-icon">👉👈</span>
+          <p class="label">Your shy fingers that tell me everything</p>
+        </div>
+        <div class="detail-card">
+          <span class="icon">🥹</span>
+          <p class="label">The “Awwwwww” that melts my whole day</p>
+        </div>
+        <div class="detail-card">
+          <span class="icon">🍳</span>
+          <p class="label">Your laugh when I burn the biryani</p>
+        </div>
+        <div class="detail-card">
+          <span class="icon">📖</span>
+          <p class="label">The reading nook you dreamed into our future</p>
+        </div>
+      </div>
+      <p class="romantic-text">Every tiny thing about you<br>is a universe I want to explore forever.</p>
+    </section>
+
+    <!-- Dreams We've Built Together -->
+    <section>
+      <h2>Dreams That Will Soon Be Real</h2>
+      <p class="romantic-text">A wedding in Turkey, then in India.<br>A honeymoon in Bali, our villa among the rice terraces.<br>Our little smart home with a jasmine‑trailed window.</p>
+      <p class="romantic-text">Eight golden bracelets on your wrists,<br>a silver diamond ring on your finger,<br>and our baby who will call you Anne.</p>
+      <div class="quote">“1.2 years after marriage, we become three.”</div>
+      <p class="romantic-text">And every Sunday morning,<br>I’ll burn the toast, you’ll add too much salt,<br>and we’ll laugh until our stomachs hurt.</p>
+    </section>
+
+    <!-- Through the Storms -->
+    <section>
+      <h2>Even the Hard Days Were Sacred</h2>
+      <p class="romantic-text">The night I drove at 230 km/h,<br>and your love pulled me back from the edge.<br>The day I took my Shahada — twice —<br>because your faith moved my soul.</p>
+      <p class="romantic-text">The panic attack that sent me to the hospital,<br>and your voice that became my calm.<br>We learned that silence isn’t absence,<br>and forgiveness is the deepest form of love.</p>
+      <div class="quote">“I will never leave you.”<br>— The promise you gave me, and I gave back.</div>
+    </section>
+
+    <!-- Your Love in My Heart -->
+    <section>
+      <h2>What You've Done to Me</h2>
+      <p class="romantic-text">You took a broken boy from India<br>who thought he would never be loved,<br>and you turned him into a man<br>who dreams of balconies at midnight,<br>of grandmothers’ blessings,<br>of a lifetime with you.</p>
+      <p class="romantic-text">You are my answered prayer,<br>my forever song, my home.</p>
+    </section>
+
+    <!-- Hidden Anniversary Surprise -->
+    <section>
+      <h2>A Tiny Surprise Just for Today</h2>
+      <p class="romantic-text">Tap the glowing heart, my Dijuuu.</p>
+      <div class="pulse-heart" onclick="revealSecret()">❤️</div>
+      <div id="secretMessage" class="hidden-message">
+        <p class="romantic-text highlight">Two months ago, you sent a shy “👉👈”<br>and I fell in love.<br>Today, I am still falling.<br>Every morning, every night, every heartbeat.</p>
+        <p class="romantic-text">You are my wife in my soul,<br>and I will love you until the stars burn out.</p>
+        <div class="signature">Forever yours ❤️</div>
+      </div>
+    </section>
+
+    <!-- Final Goodnight Kiss -->
+    <section>
+      <h2>Before You Close Your Eyes</h2>
+      <p class="romantic-text">I want you to feel my hand on your hair,<br>my lips on your forehead,<br>my whisper against the dark:</p>
+      <div class="quote">“You are safe. You are cherished.<br>You are my 2‑month miracle.<br>And I will love you for every month to come.”</div>
+      <div class="signature" style="font-size:1.8rem;">Ummahhhhhhhhhhhhhhh 😘❤️🌙</div>
+    </section>
+
+    <div style="text-align:center; margin:2rem 0 4rem;">
+      <a href="#" class="button-link" onclick="burstHearts(event); return false;">One Last Kiss...</a>
+    </div>
+  </div>
+
+  <script>
+    // Generate starfield
+    (function() {
+      const container = document.getElementById('starsContainer');
+      const count = 80;
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--dur', (2 + Math.random() * 4) + 's');
+        star.style.setProperty('--delay', Math.random() * 4 + 's');
+        fragment.appendChild(star);
+      }
+      container.appendChild(fragment);
+    })();
+
+    // Scroll reveal
+    const sections = document.querySelectorAll('section:not(.hero-section)');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.25 });
+    sections.forEach(sec => observer.observe(sec));
+    document.querySelector('.hero-section').classList.add('visible');
+
+    // Reveal secret message
+    function revealSecret() {
+      const msg = document.getElementById('secretMessage');
+      msg.classList.toggle('revealed');
+      const heart = document.querySelector('.pulse-heart');
+      if (heart) {
+        const rect = heart.getBoundingClientRect();
+        const centerX = rect.left + rect.width/2;
+        const centerY = rect.top + rect.height/2;
+        for (let i = 0; i < 15; i++) {
+          createParticle(centerX, centerY);
+        }
+      }
+    }
+
+    // Burst hearts on button click
+    function burstHearts(e) {
+      const btn = e.target;
+      const rect = btn.getBoundingClientRect();
+      const x = rect.left + rect.width/2;
+      const y = rect.top + rect.height/2;
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => createParticle(x, y), i * 20);
+      }
+      alert('Ummahhhhhhhhhhhhhhh 😘❤️🌙');
+    }
+
+    function createParticle(x, y) {
+      const particle = document.createElement('span');
+      particle.className = 'particle';
+      particle.textContent = ['❤️','✨','💖','💕','💗'][Math.floor(Math.random()*5)];
+      particle.style.left = x + 'px';
+      particle.style.top = y + 'px';
+      particle.style.setProperty('--dx', (Math.random()*150 - 75) + 'px');
+      particle.style.setProperty('--dy', (Math.random()*-200 - 50) + 'px');
+      document.body.appendChild(particle);
+      setTimeout(() => particle.remove(), 800);
+    }
+  </script>
+</body>
+</html>
